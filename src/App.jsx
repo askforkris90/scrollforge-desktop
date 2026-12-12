@@ -29,7 +29,7 @@ export default function App() {
   useEffect(() => {
     if(workerRef.current) workerRef.current.postMessage({id:++requestCounter.current,type:'run',code:debouncedCode});
   }, [debouncedCode]);
-  async function ensureMonaco() {
+  useEffect(() => {\n    if (editorRef.current && editorRef.current.getValue() !== code) editorRef.current.setValue(code);\n  }, [code]);\n  async function ensureMonaco() {
     if(monacoLoaded) return;
     const monaco=await loadMonaco();
     setMonacoLoaded(true);
