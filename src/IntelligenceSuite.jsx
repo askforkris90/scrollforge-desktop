@@ -14,7 +14,7 @@ function saveData(data) { localStorage.setItem(STORE, JSON.stringify(data)); }
 function Panel({ title, subtitle, children, action }) {
   return <section className="sf-panel"><div className="sf-panel-head"><div><h2>{title}</h2><p>{subtitle}</p></div>{action}</div>{children}</section>;
 }
-export default function IntelligenceSuite({ code, setCode }) {
+export default function IntelligenceSuite({ code, setCode, onOpenEditor }) {
   const [tab, setTab] = useState('overview');
   const [data, setData] = useState(() => ({ presets: starterPresets, events: [], observations: [], ...(loadData()) }));
   const [eventTitle, setEventTitle] = useState('');
@@ -87,7 +87,7 @@ export default function IntelligenceSuite({ code, setCode }) {
       <div className="sf-side-label">WORKSPACE</div>{nav.map(([id,icon,label])=><button key={id} className={tab===id?'active':''} onClick={()=>setTab(id)}><i>{icon}</i>{label}</button>)}
       <div className="sf-side-foot">LOCAL-FIRST WORKSPACE<br/><span>Data stays in this browser</span></div>
     </aside>
-    <main className="sf-main"><header className="sf-top"><div><span className="sf-eyebrow">SCROLLFORGE IDE / INTELLIGENCE</span><h1>{nav.find(n=>n[0]===tab)?.[2]}</h1></div><span className="sf-status"><i/> Workspace ready</span></header>
+    <main className="sf-main"><header className="sf-top"><div><span className="sf-eyebrow">SCROLLFORGE IDE / INTELLIGENCE</span><h1>{nav.find(n=>n[0]===tab)?.[2]}</h1></div><div className="sf-head-actions"><button className="sf-editor-link" onClick={onOpenEditor}>Open Code Editor ↗</button><span className="sf-status"><i/> Workspace ready</span></div></header>
     {tab==='overview' && <><div className="sf-hero"><div><span className="sf-eyebrow">CONNECTED DEVELOPMENT TOOLS</span><h2>Turn observations into<br/><em>working applications.</em></h2><p>Presets, schedules, visual input and analysis tools connected in one workspace.</p><button onClick={()=>setTab('presets')}>Explore presets <b>→</b></button></div><div className="sf-orbit"><div className="orbit-core">SF</div><span>PRESETS</span><span>VISION</span><span>DATA</span><span>MEMORY</span></div></div>
       <div className="sf-metrics"><div><small>SAVED PRESETS</small><b>{data.presets.length}</b></div><div><small>CALENDAR EVENTS</small><b>{data.events.length}</b></div><div><small>OBSERVATIONS</small><b>{data.observations.length}</b></div><div><small>ENGINE STATUS</small><b className="green">Ready</b></div></div>
       <div className="sf-grid"><Panel title="Quick launch" subtitle="Open an intelligence module">{nav.slice(1).map(([id,icon,label])=><button className="sf-launch" key={id} onClick={()=>setTab(id)}><span>{icon}</span>{label}<b>↗</b></button>)}</Panel><Panel title="Recent observations" subtitle="Latest saved analysis and captures">{data.observations.slice(0,4).map(o=><div className="sf-observation" key={o.id}><span>◉</span><div><b>{o.label}</b><small>{new Date(o.createdAt).toLocaleString()}</small></div></div>)}{!data.observations.length&&<p className="sf-empty">No observations yet. Run an analysis or capture a camera frame.</p>}</Panel></div></>}
